@@ -1,8 +1,4 @@
-[README.md](https://github.com/user-attachments/files/36027980/README.md)
 # Weather App with API Integration
-#PRESA [Weather_App_API_Integration_Presentation.pdf](https://github.com/user-attachments/files/36028002/Weather_App_API_Integration_Presentation.pdf)
-#FIGMA https://www.figma.com/design/Ydptbkf7SIzsGYlGsaS8Ee/Untitled?node-id=0-1&t=63W1amZn6CKamC9l-0 
-
 
 Weatherly — адаптивное веб-приложение с текущей погодой, почасовым прогнозом и прогнозом на пять дней. Город можно найти по названию; для быстрого просмотра есть несколько популярных городов.
 

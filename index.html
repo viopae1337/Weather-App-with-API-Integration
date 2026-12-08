@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#eef4ff">
+    <meta name="description" content="Узнай текущую погоду и прогноз на ближайшие дни в любом городе мира.">
+    <title>Weatherly — погода в городе</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Weatherly — на главную">
+          <span class="brand-mark" aria-hidden="true">☀</span>
+          <span>
+            <span class="brand-name">weatherly</span>
+            <span class="brand-caption">YOUR DAILY FORECAST</span>
+          </span>
+        </a>
+        <div class="topbar-date">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="todayDate">Погода рядом с вами</span>
+        </div>
+      </header>
+
+      <section class="search-section" aria-labelledby="pageTitle">
+        <div class="search-copy">
+          <p class="eyebrow">ПРОГНОЗ НА КАЖДЫЙ ДЕНЬ</p>
+          <h1 id="pageTitle">Погода в вашем городе</h1>
+          <p class="search-description">Точный прогноз — просто введите название города.</p>
+        </div>
+        <form id="citySearchForm" class="search-form">
+          <label class="sr-only" for="cityInput">Название города</label>
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input
+            id="cityInput"
+            name="city"
+            type="search"
+            value="Бишкек"
+            placeholder="Например, Бишкек"
+            autocomplete="off"
+            required
+          >
+          <button class="search-button" type="submit">
+            <span>Найти</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+        </form>
+        <nav class="city-shortcuts" aria-label="Популярные города">
+          <span class="shortcut-label">Популярные:</span>
+          <button type="button" class="city-chip" data-city="Бишкек">Бишкек</button>
+          <button type="button" class="city-chip" data-city="Алматы">Алматы</button>
+          <button type="button" class="city-chip" data-city="Ташкент">Ташкент</button>
+          <button type="button" class="city-chip" data-city="Стамбул">Стамбул</button>
+        </nav>
+        <p id="statusMessage" class="status-message" role="status" aria-live="polite">
+          Загружаем прогноз для Бишкека…
+        </p>
+      </section>
+
+      <div id="weatherContent" class="weather-content" aria-live="off" hidden>
+        <section class="dashboard-grid" aria-label="Текущая погода">
+          <article class="current-card">
+            <div class="current-topline">
+              <div>
+                <p class="card-eyebrow">СЕЙЧАС В</p>
+                <h2 id="cityName" class="city-name">Бишкек</h2>
+                <p id="cityRegion" class="city-region"></p>
+              </div>
+              <button id="unitToggle" class="unit-toggle" type="button" aria-label="Переключить градусы Цельсия и Фаренгейта">
+                °C <span aria-hidden="true">/</span> °F
+              </button>
+            </div>
+            <div class="current-main">
+              <div class="temperature-wrap">
+                <p id="currentTemperature" class="current-temperature">--°</p>
+                <p id="conditionDescription" class="condition-description">Загрузка…</p>
+                <p id="feelsLike" class="feels-like">Ощущается как --°</p>
+              </div>
+              <span id="currentIcon" class="current-icon" role="img" aria-label="Погода"></span>
+            </div>
+            <div class="current-footer">
+              <span id="localTime" class="local-time">Местное время</span>
+              <span class="current-divider" aria-hidden="true"></span>
+              <span id="dailyRange" class="daily-range">Макс --° <span aria-hidden="true">·</span> Мин --°</span>
+            </div>
+          </article>
+
+          <article class="details-card" aria-label="Подробности погоды">
+            <div class="details-heading">
+              <div>
+                <p class="card-eyebrow">УСЛОВИЯ</p>
+                <h2>Сегодня</h2>
+              </div>
+              <span class="details-sun" aria-hidden="true">✦</span>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-item">
+                <span class="detail-icon humidity-icon" aria-hidden="true">◉</span>
+                <span class="detail-label">Влажность</span>
+                <strong id="humidityValue" class="detail-value">--%</strong>
+              </div>
+              <div class="detail-item">
+                <span class="detail-icon wind-icon" aria-hidden="true">↗</span>
+                <span class="detail-label">Ветер</span>
+                <strong id="windValue" class="detail-value">-- км/ч</strong>
+              </div>
+              <div class="detail-item">
+                <span class="detail-icon sunrise-icon" aria-hidden="true">↑</span>
+                <span class="detail-label">Восход</span>
+                <strong id="sunriseValue" class="detail-value">--:--</strong>
+              </div>
+              <div class="detail-item">
+                <span class="detail-icon sunset-icon" aria-hidden="true">↓</span>
+                <span class="detail-label">Закат</span>
+                <strong id="sunsetValue" class="detail-value">--:--</strong>
+              </div>
+            </div>
+            <p class="details-note">Показатели обновляются из прогноза Open-Meteo.</p>
+          </article>
+        </section>
+
+        <section class="forecast-card hourly-card" aria-labelledby="hourlyTitle">
+          <div class="section-heading">
+            <div>
+              <p class="card-eyebrow">БЛИЖАЙШИЕ ЧАСЫ</p>
+              <h2 id="hourlyTitle">Почасовой прогноз</h2>
+            </div>
+            <span class="section-side-note">24 часа</span>
+          </div>
+          <div id="hourlyForecast" class="hourly-list" aria-label="Погода по часам"></div>
+        </section>
+
+        <section class="forecast-card weekly-card" aria-labelledby="weeklyTitle">
+          <div class="section-heading">
+            <div>
+              <p class="card-eyebrow">ПЛАНИРУЙТЕ ЗАРАНЕЕ</p>
+              <h2 id="weeklyTitle">Прогноз на 5 дней</h2>
+            </div>
+            <span class="section-side-note">5 дней</span>
+          </div>
+          <div id="dailyForecast" class="daily-list" aria-label="Погода по дням"></div>
+        </section>
+      </div>
+
+      <footer class="app-footer">
+        <span><span class="footer-sun" aria-hidden="true">☼</span> Погода всегда под рукой.</span>
+        <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Данные о погоде: Open-Meteo</a>
+      </footer>
+    </main>
+  </body>
+</html>
